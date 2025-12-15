@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyApp Landing Page</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Global Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        line-height: 1.6;
+        color: #333;
+        background: #f5f5f7;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Navbar */
+      header {
+        background: #fff;
+        padding: 15px 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav .logo {
+        font-weight: 700;
+        font-size: 1.6rem;
+        color: #4f46e5;
+        letter-spacing: 1px;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+      }
+
+      nav ul li a {
+        font-weight: 500;
+        position: relative;
+        padding: 5px 0;
+        transition: color 0.3s;
+      }
+
+      nav ul li a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 0;
+        height: 2px;
+        background: #4f46e5;
+        transition: width 0.3s;
+      }
+
+      nav ul li a:hover::after {
+        width: 100%;
+      }
+
+      /* Hero */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 120px 20px;
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: #fff;
+        border-bottom-left-radius: 50% 15%;
+        border-bottom-right-radius: 50% 15%;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        max-width: 600px;
+        line-height: 1.5;
+      }
+
+      .hero .btn {
+        padding: 14px 35px;
+        margin: 0 10px;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .hero .btn-primary {
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: #fff;
+      }
+
+      .hero .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero .btn-secondary {
+        background: transparent;
+        border: 2px solid #fff;
+        color: #fff;
+      }
+
+      .hero .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+      }
+
+      /* Features */
+      .features {
+        padding: 100px 20px;
+        text-align: center;
+      }
+
+      .features h2 {
+        font-size: 2.8rem;
+        margin-bottom: 60px;
+        color: #111827;
+      }
+
+      .feature-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .feature-card {
+        background: #fff;
+        padding: 35px 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      }
+
+      .feature-card h3 {
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        color: #4f46e5;
+      }
+
+      .feature-card p {
+        color: #555;
+        line-height: 1.5;
+      }
+
+      /* Screenshots */
+      .screenshots {
+        padding: 100px 20px;
+        text-align: center;
+        background: #f9fafb;
+      }
+
+      .screenshots h2 {
+        font-size: 2.8rem;
+        margin-bottom: 50px;
+        color: #111827;
+      }
+
+      .screenshot-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        justify-content: center;
+      }
+
+      .screenshot-gallery img {
+        border-radius: 25px;
+        width: 270px;
+        height: auto;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        transition: transform 0.4s, box-shadow 0.4s;
+      }
+
+      .screenshot-gallery img:hover {
+        transform: scale(1.08) rotate(-1deg);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      /* CTA */
+      .cta {
+        background: #6366f1;
+        color: #fff;
+        padding: 100px 20px;
+        text-align: center;
+        border-top-left-radius: 50% 15%;
+        border-top-right-radius: 50% 15%;
+      }
+
+      .cta h2 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+      }
+
+      .cta p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      .cta .btn {
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        padding: 16px 45px;
+        font-weight: 600;
+        border-radius: 50px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .cta .btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Footer */
+      footer {
+        background: #111827;
+        color: #fff;
+        text-align: center;
+        padding: 50px 20px;
+      }
+
+      footer a {
+        color: #ff758c;
+        transition: color 0.3s;
+      }
+
+      footer a:hover {
+        color: #ff7eb3;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.4rem;
+        }
+        .hero p {
+          font-size: 1.1rem;
+        }
+        .features h2,
+        .screenshots h2,
+        .cta h2 {
+          font-size: 2.4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header / Navbar -->
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">MyApp</div>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#screenshots">Screenshots</a></li>
+            <li><a href="#cta">Download</a></li>
+            <li><a href="#footer">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Discover the Ultimate App Experience</h1>
+      <p>
+        Boost your productivity, manage tasks, and stay organized with MyApp.
+        Available on iOS and Android.
+      </p>
+      <div>
+        <button class="btn btn-primary">Get Started</button>
+        <button class="btn btn-secondary">Learn More</button>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+      <h2>Awesome Features</h2>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <h3>Easy to Use</h3>
+          <p>
+            Intuitive design that helps you get started instantly without any
+            hassle.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Secure</h3>
+          <p>
+            Top-notch security to keep your data safe and private at all times.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Fast Performance</h3>
+          <p>Optimized for speed and efficiency to save your valuable time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Section -->
+    <section class="screenshots" id="screenshots">
+      <h2>App Screenshots</h2>
+      <div class="screenshot-gallery">
+        <img
+          src="https://media.istockphoto.com/id/517373852/photo/homepage-domain-html-web-design-concept.jpg?s=612x612&w=0&k=20&c=aXCsN4Fvpqr4Ae4zFJQJDYNUaWMzvIk2mbwbm7yK8yA="
+          alt="Home Screen"
+        />
+        <img
+          src="https://colorlib.com/wp/wp-content/uploads/sites/2/free-dashboard-templates-1.jpg"
+          alt="Dashboard Screen"
+        />
+        <img
+          src="https://www.shutterstock.com/image-photo/engineer-setting-automated-softwareautomated-industrial-260nw-2487345469.jpg"
+          alt="Settings Screen"
+        />
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
+      <h2>Download MyApp Today</h2>
+      <p>
+        Join thousands of happy users and take your productivity to the next
+        level.
+      </p>
+      <button class="btn">Download Now</button>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <p>
+        &copy; 2025 MyApp. All rights reserved. | <a href="#">Privacy Policy</a>
+      </p>
+    </footer>
+  </body>
+</html>
